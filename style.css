@@ -68,3 +68,6 @@ article.post h2 { font-size: 1.2rem; margin-top: 36px; }
   nav a { margin-left: 12px; font-size: .85rem; }
   .logo span { display: none; }
 }
+.name-q { margin: 34px 0 8px; font-size: 1.15rem; }
+.name-note { font-size: .95rem; color: var(--muted); line-height: 1.7; margin: 0; }
+.name-note strong { color: inherit; font-weight: 700; }
