@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>체험기 — 슬릿 모션</title>
-<meta name="description" content="손가락이나 마우스로 슬릿 마스크를 직접 좌우로 밀어 보는 슬릿 모션 체험기.">
+<meta name="description" content="손가락이나 마우스로 슬릿 판를 직접 좌우로 밀어 보는 슬릿 모션 체험기.">
 <link rel="stylesheet" href="style.css">
 <style>
   .lab-page {
@@ -330,7 +330,7 @@
     <div class="lab-head">
       <div>
         <h1>슬릿 모션 체험기</h1>
-        <p>창 위에서 손가락이나 마우스로 슬릿 마스크를 좌우로 밀어 보세요</p>
+        <p>창 위에서 손가락이나 마우스로 슬릿 판를 좌우로 밀어 보세요</p>
       </div>
       <div class="spec-badge">108.5 × 108.5mm</div>
     </div>
@@ -355,7 +355,7 @@
             </svg>
           </button>
           <div class="slider-wrap">
-            <input type="range" id="offsetSlider" min="0" max="400" value="0" aria-label="슬릿 마스크 위치">
+            <input type="range" id="offsetSlider" min="0" max="400" value="0" aria-label="슬릿 판 위치">
           </div>
         </div>
 
@@ -365,7 +365,7 @@
             <span class="metric-value" id="metricPitch">4.5mm</span>
           </div>
           <div class="metric">
-            <span class="metric-label">마스크 이동</span>
+            <span class="metric-label">슬릿 판 이동</span>
             <span class="metric-value" id="metricShift">0.0mm</span>
           </div>
           <div class="metric">
@@ -375,7 +375,7 @@
         </div>
       </section>
 
-      <section class="controls" aria-label="도안과 마스크 설정">
+      <section class="controls" aria-label="도안과 슬릿 판 설정">
         <div class="panel">
           <div class="panel-label">
             도안 고르기
@@ -384,6 +384,18 @@
           <div class="seg cols-2" id="designSeg">
             <button type="button" data-design="sheep">양과 2027</button>
             <button type="button" data-design="wink">윙크하는 별</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">
+            재생 속도
+            <span class="sub">깡총 뛸 때의 빠르기</span>
+          </div>
+          <div class="seg cols-3" id="speedSeg">
+            <button type="button" data-speed="1">1배속</button>
+            <button type="button" data-speed="2">2배속</button>
+            <button type="button" data-speed="3">3배속</button>
           </div>
         </div>
 
@@ -402,7 +414,7 @@
 
         <div class="panel">
           <div class="panel-label">
-            마스크 색
+            슬릿 판 색
             <span class="sub">반투명으로 겹친 띠 확인</span>
           </div>
           <div class="seg cols-3" id="maskSeg">
@@ -466,6 +478,7 @@
     design: 'sheep',
     bands: 24,
     mask: 'match',
+    speed: 1,
     phase: 0,
     auto: false
   };
@@ -599,6 +612,9 @@
     document.querySelectorAll('#maskSeg button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.mask === state.mask);
     });
+    document.querySelectorAll('#speedSeg button').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.speed) === state.speed);
+    });
     playBtn.classList.toggle('active', state.auto);
     playIcon.innerHTML = state.auto
       ? '<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>'
@@ -626,6 +642,11 @@
     render();
   }
 
+  function selectSpeed(n) {
+    state.speed = n;
+    syncButtons();
+  }
+
   document.querySelectorAll('#designSeg button').forEach(btn => {
     btn.addEventListener('click', () => selectDesign(btn.dataset.design));
   });
@@ -634,6 +655,9 @@
   });
   document.querySelectorAll('#maskSeg button').forEach(btn => {
     btn.addEventListener('click', () => selectMask(btn.dataset.mask));
+  });
+  document.querySelectorAll('#speedSeg button').forEach(btn => {
+    btn.addEventListener('click', () => selectSpeed(Number(btn.dataset.speed)));
   });
 
   function hideHint() { dragHint.classList.add('hidden'); }
@@ -687,7 +711,8 @@
     if (!lastTs) lastTs = ts;
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
-    state.phase = (state.phase + dt * 1.15) % 2;
+    const cyclesPerSec = 2.5 * state.speed;
+    state.phase = (state.phase + dt * cyclesPerSec) % 2;
     slider.value = String(Math.round(state.phase * 200));
     render();
     rafId = requestAnimationFrame(tick);
