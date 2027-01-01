@@ -1,0 +1,258 @@
+/* 슬릿 모션 — 미니 음악 플레이어 (slitmotion.com 공용)
+   style.css의 색 변수(--ink, --paper, --paper-2, --accent, --line, --muted)를 그대로 씁니다. */
+
+.smp,
+.smp * { box-sizing: border-box; }
+
+.smp {
+  position: fixed;
+  z-index: 900;
+  right: 16px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink, #1c1b19);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.smp p { margin: 0; }
+.smp [hidden] { display: none !important; }
+.smp svg { display: block; }
+
+/* ---------- 펼친 패널 ---------- */
+.smp-panel {
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  padding: 12px 14px 10px;
+  background: rgba(251, 247, 239, .96);
+  border: 1px solid var(--line, #e3dac7);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(28, 27, 25, .20), 0 1px 3px rgba(28, 27, 25, .08);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: smp-in .16s ease-out;
+}
+@keyframes smp-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.smp-head { display: flex; align-items: center; gap: 8px; }
+.smp-disc {
+  flex: 0 0 auto;
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: var(--paper-2, #f3ecdd);
+  border: 1px solid var(--line, #e3dac7);
+  color: var(--accent, #c8362b);
+}
+.smp.is-playing .smp-disc { color: #fff; background: var(--accent, #c8362b); border-color: var(--accent, #c8362b); }
+.smp-disc svg { width: 18px; height: 18px; }
+.smp-meta { flex: 1 1 auto; min-width: 0; }
+.smp-title {
+  font-weight: 700;
+  font-size: .9rem;
+  letter-spacing: -.01em;
+  color: var(--ink, #1c1b19);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.smp-credit {
+  margin-top: 1px;
+  font-size: .68rem;
+  color: var(--muted, #6b655c);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.smp-icon-btn {
+  flex: 0 0 auto;
+  width: 30px; height: 30px;
+  padding: 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: 999px;
+  background: transparent;
+  color: var(--muted, #6b655c);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.smp-icon-btn svg { width: 18px; height: 18px; }
+.smp-icon-btn:hover { background: var(--paper-2, #f3ecdd); color: var(--ink, #1c1b19); }
+.smp-icon-btn.is-on { background: var(--paper-2, #f3ecdd); color: var(--accent, #c8362b); }
+
+/* ---------- 진행 바 ---------- */
+.smp-progress { margin-top: 10px; }
+.smp-seek,
+.smp-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  margin: 0; padding: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  touch-action: pan-y;
+}
+.smp-seek { width: 100%; height: 18px; }
+.smp-seek::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 99px;
+  background: linear-gradient(to right, var(--accent, #c8362b) 0 var(--fill, 0%), var(--line, #e3dac7) var(--fill, 0%) 100%);
+}
+.smp-seek::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 12px; height: 12px; margin-top: -4px;
+  border-radius: 50%;
+  background: var(--accent, #c8362b);
+  border: 2px solid var(--paper, #fbf7ef);
+  box-shadow: 0 0 0 1px rgba(200, 54, 43, .35);
+}
+.smp-seek::-moz-range-track { height: 4px; border-radius: 99px; background: var(--line, #e3dac7); }
+.smp-seek::-moz-range-progress { height: 4px; border-radius: 99px; background: var(--accent, #c8362b); }
+.smp-seek::-moz-range-thumb {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--accent, #c8362b);
+  border: 2px solid var(--paper, #fbf7ef);
+  box-shadow: 0 0 0 1px rgba(200, 54, 43, .35);
+}
+
+.smp-times {
+  display: flex; justify-content: space-between;
+  margin-top: 1px;
+  font-size: .68rem;
+  color: var(--muted, #6b655c);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+/* ---------- 조작 버튼 ---------- */
+.smp-controls { display: flex; align-items: center; margin-top: 4px; }
+.smp-vol { flex: 0 0 auto; width: 86px; display: flex; align-items: center; gap: 2px; }
+.smp-balance { flex: 0 0 auto; width: 86px; }
+.smp-transport { display: flex; align-items: center; gap: 4px; margin: 0 auto; }
+.smp-volume { width: 54px; height: 16px; }
+.smp-volume::-webkit-slider-runnable-track {
+  height: 3px; border-radius: 99px;
+  background: linear-gradient(to right, var(--ink, #1c1b19) 0 var(--vfill, 80%), var(--line, #e3dac7) var(--vfill, 80%) 100%);
+}
+.smp-volume::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 10px; height: 10px; margin-top: -3.5px;
+  border-radius: 50%; border: 0;
+  background: var(--ink, #1c1b19);
+}
+.smp-volume::-moz-range-track { height: 3px; border-radius: 99px; background: var(--line, #e3dac7); }
+.smp-volume::-moz-range-progress { height: 3px; border-radius: 99px; background: var(--ink, #1c1b19); }
+.smp-volume::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--ink, #1c1b19); }
+
+.smp-play {
+  width: 42px; height: 42px;
+  padding: 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: var(--accent, #c8362b);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(200, 54, 43, .28);
+  transition: transform .12s, opacity .15s;
+}
+.smp-play:hover { opacity: .92; }
+.smp-play:active { transform: scale(.96); }
+.smp-play svg { width: 20px; height: 20px; }
+.smp-prev, .smp-next { width: 32px; height: 32px; color: var(--ink, #1c1b19); }
+.smp-prev svg, .smp-next svg { width: 18px; height: 18px; }
+.smp-prev:disabled, .smp-next:disabled { opacity: .28; cursor: default; background: transparent; color: var(--muted, #6b655c); }
+
+/* ---------- 플레이리스트 ---------- */
+.smp-list {
+  margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid var(--line, #e3dac7);
+}
+.smp-tracks {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 2px;
+  max-height: 190px; overflow-y: auto;
+}
+.smp-track {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0; border-radius: 10px;
+  background: transparent;
+  color: var(--ink, #1c1b19);
+  font: inherit; text-align: left;
+  cursor: pointer;
+  transition: background .15s;
+}
+.smp-track:hover { background: var(--paper-2, #f3ecdd); }
+.smp-track.is-active { background: var(--paper-2, #f3ecdd); box-shadow: inset 3px 0 0 var(--accent, #c8362b); }
+.smp-no {
+  flex: 0 0 auto;
+  width: 18px; height: 18px;
+  display: grid; place-items: center;
+  border-radius: 999px;
+  background: rgba(28, 27, 25, .07);
+  color: var(--muted, #6b655c);
+  font-size: .62rem;
+  font-variant-numeric: tabular-nums;
+}
+.smp-track.is-active .smp-no { background: var(--accent, #c8362b); color: #fff; }
+.smp-track-meta { min-width: 0; display: flex; flex-direction: column; }
+.smp-track-title { font-size: .82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.smp-track-credit { font-size: .66rem; color: var(--muted, #6b655c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.smp-note {
+  margin: 8px 2px 0;
+  font-size: .64rem;
+  line-height: 1.5;
+  color: var(--muted, #6b655c);
+}
+
+/* ---------- 접었을 때 (음표 버튼) ---------- */
+.smp-fab {
+  position: relative;
+  width: 46px; height: 46px;
+  padding: 0;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line, #e3dac7);
+  background: var(--paper, #fbf7ef);
+  color: var(--accent, #c8362b);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(28, 27, 25, .20);
+  transition: transform .12s;
+}
+.smp-fab:hover { transform: translateY(-1px); }
+.smp-fab svg { width: 22px; height: 22px; }
+.smp-fab.is-playing::after {
+  content: "";
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(200, 54, 43, .35);
+  animation: smp-pulse 2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes smp-pulse {
+  0% { transform: scale(.9); opacity: .8; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+.smp button:focus-visible,
+.smp input:focus-visible { outline: 2px solid var(--accent, #c8362b); outline-offset: 2px; }
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 640px) {
+  .smp { right: 12px; right: max(12px, env(safe-area-inset-right)); bottom: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 350px) {
+  .smp-volume { display: none; }
+  .smp-vol { width: 30px; }
+  .smp-balance { width: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smp-panel { animation: none; }
+  .smp-fab.is-playing::after { animation: none; display: none; }
+  .smp-play, .smp-fab, .smp-icon-btn, .smp-track { transition: none; }
+}
