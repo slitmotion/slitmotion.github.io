@@ -16,7 +16,10 @@
 
   var DEFAULT_CREDIT = '별이 작가 · AI 생성 연주곡';
   var TRACKS = [
-    { title: '달빛 자장가', file: 'moonlight-lullaby.mp3', duration: 208 }
+    { title: '달빛 자장가', file: 'moonlight-lullaby.mp3', duration: 208 },
+    { title: '햇살 아침', file: 'sunlight-morning.mp3', duration: 200 },
+    { title: '나른한 오후', file: 'lazy-afternoon.mp3', duration: 187 },
+    { title: '오후 햇살', file: 'afternoon-sunlight.mp3', duration: 185 }
   ];
 
   var STORE_KEY = 'smp:v1:prefs';
