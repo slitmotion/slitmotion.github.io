@@ -3,61 +3,1078 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>슬릿 모션 — 별이 작가</title>
-<meta name="description" content="종이 한 장으로 움직이는 그림. 슬릿 모션의 원리와 무료 도안, 작품 갤러리.">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="assets/css/player.css">
+<title>슬릿 모션 다이어리 ✦ 별이 작가</title>
+<meta name="description" content="종이를 인쇄하고 잘라 그림을 움직여 보세요. 별이 작가의 슬릿 모션 — 무료 도안, 작품 갤러리, 체험기, 이야기.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23bfe4f7'/%3E%3Cpolygon points='60,15 71.5,41.2 99.9,44 78.5,63 84.7,91 60,76.5 35.3,91 41.5,63 20.1,44 48.5,41.2' fill='%23ffd94a' stroke='%23f2b21d' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   슬릿 모션 · 싸이월드 다이어리 (slitmotion.com 메인 페이지)
+   CSS·JS 포함 단일 파일, 외부 CDN 없음
+   ============================================================ */
+@font-face{font-family:"Gaegu";src:url("assets/fonts/Gaegu-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Gaegu";src:url("assets/fonts/Gaegu-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Gowun Dodum";src:url("assets/fonts/GowunDodum-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#fdf8ec;
+  --paper-deep:#f6ecd8;
+  --cream:#fffdf7;
+  --ink:#3a2f24;
+  --body:#55483a;
+  --muted:#8d7d66;
+  --line:#e3d2b2;
+  --line-soft:#ecdec4;
+  --coral:#d9563f;
+  --coral-deep:#bb4230;
+  --cy:#2b8eb0;
+  --cy-deep:#1b6c8c;
+  --cy-soft:#e2f3fa;
+  --star:#ffd94a;
+  --marker:#ffe27a;
+  --hand:"Gaegu","Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --diary:"Gowun Dodum","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --ui:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.33 0 0 0 0 0.18 0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40 0 0 0 0 0.27 0 0 0 0 0.12 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--diary);
+  color:var(--ink);
+  line-height:1.7;
+  word-break:keep-all;
+  overflow-x:hidden;
+  min-height:100vh;
+  background-color:#e5cda8;
+  background-image:
+    var(--grain-wood),
+    radial-gradient(1100px 540px at 50% -8%, rgba(255,249,234,.92) 0%, rgba(255,249,234,0) 72%),
+    repeating-linear-gradient(90deg, rgba(112,74,36,.055) 0 2px, rgba(255,249,232,.05) 2px 4px, rgba(112,74,36,0) 4px 13px),
+    linear-gradient(180deg,#efdcbc 0%,#e4cca7 52%,#d9bd94 100%);
+}
+a{color:inherit}
+button{font-family:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- 무대 ---------- */
+.stage{max-width:1340px;margin:0 auto;padding:26px 20px 30px;position:relative}
+
+/* ---------- 데스크 상단 바 ---------- */
+.desk-head{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;padding:0 8px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-mark{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#ffb066,#e9803a 70%);box-shadow:0 3px 0 #b8612a,0 8px 14px -8px rgba(150,80,30,.7);transform:rotate(-6deg)}
+.logo-mark svg{width:22px;height:22px;display:block}
+.logo-text{font-family:var(--hand);font-weight:700;font-size:36px;line-height:1;color:#4a3524;letter-spacing:-.01em}
+.counter{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:rgba(255,250,240,.62);border:1px solid rgba(150,118,76,.32);font-family:var(--mono);font-size:12px;font-weight:700;color:#6d5a42;letter-spacing:.02em;white-space:nowrap;box-shadow:0 2px 0 rgba(150,118,76,.14)}
+.counter b{color:var(--coral);font-weight:800}
+.counter small{font-family:var(--ui);font-size:10px;font-weight:600;color:#9a876d;letter-spacing:0}
+
+/* ---------- 무대 배치: 다이어리 + 오른쪽 칼럼 ---------- */
+.book-area{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:20px;align-items:start}
+
+/* ---------- 펼쳐진 다이어리 ---------- */
+.book{
+  position:relative;
+  display:grid;grid-template-columns:248px 42px minmax(0,1fr);
+  padding:7px;border-radius:16px;
+  background:linear-gradient(180deg,#7d5939 0%,#6a4a2e 100%);
+  box-shadow:
+    0 2px 0 #4e3420,
+    0 34px 60px -26px rgba(66,42,18,.6),
+    0 16px 28px -18px rgba(66,42,18,.4);
+}
+.leaf{
+  position:relative;min-width:0;
+  background-color:var(--paper);
+  background-image:var(--grain),linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 120px);
+  background-size:180px 180px,auto;
+}
+
+/* ---------- 왼쪽 페이지 (좁은 칸) ---------- */
+.leaf-left{
+  display:flex;flex-direction:column;
+  padding:17px 14px 16px 17px;
+  border-radius:9px 2px 2px 9px;
+  background-color:#fbf5e6;
+  background-image:var(--grain),linear-gradient(90deg,#f7edda 0%,#fcf6e9 16%,#fcf6e9 100%);
+  background-size:180px 180px,auto;
+}
+.today-is{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#95836b;line-height:1.4}
+.ti-star{color:#e9b427;font-size:12px;line-height:1}
+.ti-line{font-family:var(--hand);font-weight:700;font-size:19px;line-height:1.3;color:#43341f;margin:3px 0 0;white-space:nowrap}
+.ti-line .ti-star{font-size:13px;margin-left:1px}
+.left-sep{border:0;border-top:1.5px dashed #dfceac;margin:11px 0 11px}
+
+.profile-mini{display:flex;align-items:center;gap:11px}
+.avatar{flex:0 0 auto;width:60px;height:60px;border-radius:16px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 0 0 3px #fff,0 0 0 4px #e3d2b2,0 8px 12px -8px rgba(100,70,30,.55)}
+.avatar svg{display:block;width:100%;height:100%}
+.pm-name{margin:0;font-family:var(--hand);font-weight:700;font-size:24px;line-height:1.1;color:#3c2f20}
+.pm-site{display:inline-block;margin-top:2px;font-family:var(--ui);font-size:11.5px;font-weight:700;color:var(--coral);text-decoration:none;letter-spacing:.01em}
+.pm-site:hover{text-decoration:underline}
+
+.lsec-title{display:flex;align-items:baseline;gap:6px;margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#b05a44;line-height:1.4}
+.lsec-title span{font-family:var(--ui);font-size:10.5px;font-weight:700;letter-spacing:0;color:#9a8a73}
+
+.miniroom{margin-top:14px}
+.room{position:relative;overflow:hidden;border:1px solid #bedcea;border-radius:12px;background:linear-gradient(180deg,#dcf1fb 0%,#f5fbff 78%);box-shadow:0 2px 0 #e6d5b6}
+.room::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 2px 2px,rgba(255,255,255,.92) 1.4px,transparent 2px);background-size:20px 20px}
+.room-wall{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:14px 8px 9px}
+.rframe{position:relative;margin:0;width:82px;padding:4px 4px 5px;background:#fff;border:1px solid #eadfc9;border-radius:5px;box-shadow:0 5px 8px -5px rgba(80,60,30,.5);transform:rotate(-2.2deg)}
+.rframe.r2{transform:rotate(2deg)}
+.rframe::before{content:"";position:absolute;top:-5px;left:50%;width:26px;height:9px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,205,215,.9);border-radius:1px}
+.rframe.r2::before{background:rgba(186,230,208,.92);transform:translateX(-50%) rotate(2deg)}
+.rframe img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:2px;background:#fff}
+.room-floor{position:relative;height:14px;border-top:2px solid #c9a871;background:repeating-linear-gradient(90deg,#ecd2a5 0 30px,#dfbf8b 30px 31px);box-shadow:inset 0 3px 4px -3px rgba(110,80,35,.35)}
+
+.left-menu{margin-top:15px}
+.menu-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mlink{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0;padding:6px 6px;border:0;border-bottom:1px dashed #e4d4b7;border-radius:6px;background:transparent;font-family:var(--ui);font-size:13px;font-weight:700;color:#524434;line-height:1.4;text-align:left;cursor:pointer;transition:background .12s,color .12s}
+.mlink:hover{background:rgba(255,233,150,.4);color:#392c1d}
+.mlink:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+.mlink .m-num{flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:700;color:#a99982;letter-spacing:.02em}
+.mlink .m-new{display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:var(--coral);color:#fff;font-family:var(--ui);font-size:9px;font-weight:800;vertical-align:1px;line-height:1.45}
+.mlink.is-active{color:var(--coral);font-weight:800}
+.mlink.is-active .m-num{color:var(--coral)}
+
+.calendar{margin-top:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:1px;text-align:center;font-family:var(--mono);font-size:10.5px;color:#6f5f4a}
+.cal .dow{font-family:var(--ui);font-size:9.5px;font-weight:800;color:#9a8a73;padding-bottom:3px;line-height:1.4}
+.cal .dow.sun{color:#cf6a58}
+.cal .dow.sat{color:#5f8fb0}
+.cal .day{display:block;width:22px;height:21px;line-height:21px;margin:0 auto;border-radius:50%;font-weight:600}
+.cal .day.sun{color:#c25b49}
+.cal .day.sat{color:#4f7fa1}
+.cal .day.out{color:#c9bca6;font-weight:400}
+.cal .day.today{background:var(--coral);color:#fff;font-weight:800;box-shadow:0 3px 5px -3px rgba(190,70,45,.7)}
+
+.pado{margin-top:14px}
+.pado-link{display:flex;align-items:center;gap:8px;margin-top:5px;padding:5px 7px;background:rgba(255,255,255,.72);border:1px solid #e6d7ba;border-radius:9px;text-decoration:none;transition:border-color .12s,box-shadow .12s,transform .12s}
+.pado-link:hover{border-color:#a9d3e6;box-shadow:0 5px 10px -8px rgba(60,110,145,.6);transform:translateY(-1px)}
+.pado-link i{flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-family:var(--ui);font-size:11px;font-weight:800;color:#fff;line-height:1}
+.pado-link .ic-k{background:#7aa95c}
+.pado-link .ic-s{background:#5b9bd5}
+.pado-link b{display:block;font-family:var(--ui);font-size:12px;font-weight:800;color:#403324;line-height:1.3}
+.pado-link small{display:block;font-family:var(--mono);font-size:9.5px;color:#9a8a73;line-height:1.3;letter-spacing:0}
+
+.whatsnew{margin-top:auto;padding-top:16px}
+.wn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-family:var(--ui);font-size:11px;line-height:1.55;color:#77664f}
+.wn-list li{display:flex;gap:6px}
+.wn-list time{flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:700;color:#b05a45;padding-top:1px}
+
+/* ---------- 가운데 세로 스프링 ---------- */
+.spine{
+  position:relative;
+  background:linear-gradient(90deg,#e6d3af 0%,#f2e5cb 22%,#f8eeda 50%,#f2e5cb 78%,#e6d3af 100%);
+}
+.spine::before,.spine::after{content:"";position:absolute;top:0;bottom:0;width:16px;z-index:1;pointer-events:none}
+.spine::before{left:0;background:linear-gradient(90deg,rgba(96,64,30,.32),rgba(96,64,30,0))}
+.spine::after{right:0;background:linear-gradient(270deg,rgba(96,64,30,.32),rgba(96,64,30,0))}
+.spine .rings{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:2}
+
+/* ---------- 오른쪽 페이지 (넓은 메인 다이어리) ---------- */
+.leaf-right{
+  padding:24px 30px 28px 30px;
+  border-radius:2px 9px 9px 2px;
+  background-color:#fdf8ec;
+  background-image:var(--grain),linear-gradient(90deg,#f4ead5 0%,#fdf8ec 5%,#fdf8ec 100%);
+  background-size:180px 180px,auto;
+}
+.panel{min-width:0}
+.panel[hidden]{display:none !important}
+
+.diary-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid rgba(186,154,104,.35)}
+.diary-label{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--coral)}
+.diary-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px rgba(217,86,63,.18)}
+.diary-date{display:inline-flex;align-items:center;gap:7px;font-family:var(--ui);font-size:14.5px;font-weight:700;color:#57493a;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.diary-date b{font-weight:800;color:#3f3327}
+.sun{width:27px;height:27px;display:block;flex:0 0 auto}
+.sun-rays{transform-origin:20px 20px;animation:sun-turn 40s linear infinite}
+@keyframes sun-turn{to{transform:rotate(360deg)}}
+
+.diary-title{
+  margin:15px 0 6px;
+  font-family:var(--hand);font-weight:700;
+  font-size:clamp(36px,3.7vw,47px);
+  line-height:1.22;letter-spacing:-.01em;color:#3b2f24;
+}
+.diary-title.p-title{font-size:clamp(32px,3.1vw,41px)}
+.diary-title .t-accent{color:var(--coral)}
+.marker{background:linear-gradient(transparent 58%,var(--marker) 58%,var(--marker) 93%,transparent 93%);padding:0 2px}
+.diary-lead{margin:6px 0 0;font-family:var(--diary);font-size:clamp(17px,1.5vw,20px);font-weight:700;line-height:1.72;color:#3f3327;letter-spacing:-.01em}
+.diary-body{margin:11px 0 0;font-family:var(--diary);font-size:15.5px;line-height:2.02;color:#56493b;max-width:44em}
+
+.diary-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.btn-diary{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:999px;border:1.5px solid transparent;font-family:var(--ui);font-size:13.5px;font-weight:800;line-height:1.3;text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s,background .15s,color .15s,border-color .15s}
+.btn-diary:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.btn-diary:hover{transform:translateY(-1px)}
+.btn-diary:active{transform:translateY(2px)}
+.btn-primary{background:#e0674f;color:#fff;box-shadow:0 3px 0 #b84a36,0 10px 16px -10px rgba(190,70,45,.6)}
+.btn-primary:hover{background:#cc5540}
+.btn-primary:active{box-shadow:0 1px 0 #b84a36}
+.btn-ghost{background:var(--cream);color:#55463a;border-color:#d9c6a3;box-shadow:0 3px 0 #e6d7bd}
+.btn-ghost:hover{border-color:var(--cy);color:#1d6d8e}
+
+/* ---------- 폴라로이드 + 마스킹테이프 ---------- */
+.polaroids{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:22px 34px;margin:24px 0 6px;padding:8px 4px 6px 12px}
+.polaroid{
+  position:relative;margin:0;width:204px;padding:10px 10px 0;
+  background:#fffdf8;border-radius:3px;
+  box-shadow:0 1px 0 #e5d8bd,0 16px 26px -14px rgba(80,55,25,.55),0 3px 8px rgba(80,55,25,.13);
+  transform:rotate(-3.2deg);transition:transform .25s;
+}
+.polaroid:nth-child(2){transform:rotate(2.6deg);margin-top:14px}
+.polaroid:hover{transform:rotate(0) translateY(-3px)}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:2px;background:#fff}
+.polaroid figcaption{padding:8px 4px 11px;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1.2;text-align:center;color:#4a3a2a;min-height:46px}
+.polaroid::before{
+  content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;
+  transform:translateX(-50%) rotate(-3deg);
+  background:repeating-linear-gradient(48deg,rgba(255,176,192,.85) 0 6px,rgba(255,220,226,.85) 6px 12px);
+  box-shadow:0 1px 2px rgba(90,60,30,.12);opacity:.94;
+  clip-path:polygon(0 12%,3% 2%,7% 14%,11% 3%,50% 5%,89% 2%,93% 13%,97% 3%,100% 12%,100% 88%,97% 98%,93% 86%,89% 97%,50% 95%,11% 98%,7% 86%,3% 97%,0 88%);
+}
+.polaroid:nth-child(2)::before{transform:translateX(-50%) rotate(2deg);background:repeating-linear-gradient(48deg,rgba(164,222,194,.88) 0 6px,rgba(214,242,228,.88) 6px 12px)}
+.polaroid-sticker{position:absolute;right:10px;top:12px;width:92px;transform:rotate(7deg);pointer-events:none;filter:drop-shadow(0 4px 5px rgba(120,50,60,.28))}
+
+/* ---------- COMMENT · 작업 메모 ---------- */
+.comments{margin-top:22px;padding-top:15px;border-top:1.5px dashed #dfceac}
+.comments-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.comments-title{margin:0;font-family:var(--ui);font-size:13.5px;font-weight:800;letter-spacing:.07em;color:#43362a;line-height:1.4}
+.comments-title .cm-dot{color:#b6a184;margin:0 2px}
+.comments-title .cm-count{color:var(--coral);font-family:var(--mono);font-size:12.5px;letter-spacing:0}
+.hearts{font-size:11px;letter-spacing:3px;color:#f08fa0;white-space:nowrap;user-select:none}
+.comment-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.comment{display:flex;align-items:flex-start;gap:10px}
+.c-av{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff2a6,#ffd94a 72%);border:1px solid #edc84a;box-shadow:0 1px 0 #e3d2b2;font-family:var(--hand);font-weight:700;font-size:14px;color:#7a5c0a;line-height:1}
+.c-body{min-width:0}
+.c-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;line-height:1.45}
+.c-name{font-family:var(--ui);font-size:12.5px;font-weight:800;color:#3f3327}
+.c-time{font-family:var(--mono);font-size:10.5px;font-weight:600;color:#9a8a72;letter-spacing:0}
+.c-text{margin:2px 0 0;font-family:var(--diary);font-size:14.5px;line-height:1.78;color:#55483a}
+.c-text b{font-weight:700;color:#3b2f24}
+.comments-foot{display:flex;justify-content:flex-end;margin-top:13px}
+.write-btn{padding:5px 16px;border:1px solid #cfb992;border-radius:6px;background:var(--cream);font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#6b5a44;cursor:pointer;box-shadow:0 2px 0 #eadfc9;transition:border-color .12s,color .12s}
+.write-btn:hover{border-color:var(--cy);color:var(--cy-deep)}
+
+/* ---------- 다른 탭 패널들 (같은 다이어리 종이 위) ---------- */
+.kit-shot{margin:17px 0 0;padding:9px;background:#fffdf7;border:1px solid #e6d7ba;border-radius:12px;box-shadow:0 12px 20px -16px rgba(80,55,25,.55);transform:rotate(-.5deg)}
+.kit-shot img{display:block;width:100%;height:auto;border-radius:7px;border:1px solid #bfdcec;background:#fff}
+.kit-shot figcaption{margin-top:7px;font-family:var(--hand);font-size:18px;font-weight:700;color:#5a4a35;text-align:center;line-height:1.3}
+.kit-facts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.kit-facts li{display:flex;gap:8px;font-family:var(--diary);font-size:14px;line-height:1.7;color:#56493b}
+.kit-facts li::before{content:"✦";flex:0 0 auto;color:#d9a52a;font-size:11px;line-height:2.15}
+.kit-facts b{font-weight:700;color:#3f3327}
+.kit-tag{display:inline-block;margin-top:14px;padding:3px 11px;border-radius:999px;background:#fff2b8;border:1px solid #eccf6a;font-family:var(--ui);font-size:11px;font-weight:800;color:#7a5c0a;line-height:1.5}
+
+.chips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.chips li{padding:5px 12px;background:var(--cream);border:1px solid #e0cfae;border-radius:999px;font-family:var(--ui);font-size:12px;font-weight:700;color:#5c4d3a;line-height:1.5}
+.live-more{margin:16px 0 0;font-family:var(--diary);font-size:14px;line-height:1.8;color:#7a6a55}
+.live-more a{color:var(--coral);font-weight:700;text-decoration:none}
+.live-more a:hover{text-decoration:underline}
+
+.post-card{margin-top:16px;padding:18px 20px;background:rgba(255,255,255,.72);border:1px solid #e6d7ba;border-radius:14px;box-shadow:0 2px 0 #efdfc0}
+.post-meta{margin:0 0 4px;font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.05em;color:#2f7c99}
+.post-card h3{margin:0 0 8px;font-family:var(--hand);font-weight:700;font-size:26px;line-height:1.3;color:#3b2f22}
+.post-card p{margin:0;font-family:var(--diary);font-size:14.5px;line-height:1.85;color:#56493b}
+.post-card .more{display:inline-block;margin-top:12px;font-family:var(--ui);font-size:13px;font-weight:800;color:var(--coral);text-decoration:none}
+.post-card .more:hover{text-decoration:underline}
+
+/* ---------- 스티커 ---------- */
+.sticker-star{position:absolute;right:32px;top:84px;width:58px;transform:rotate(14deg);pointer-events:none;user-select:none;filter:drop-shadow(0 3px 3px rgba(120,80,20,.25));z-index:1}
+
+/* ---------- 오른쪽 바깥 칼럼 ---------- */
+.sidebar{position:sticky;top:14px;align-self:start;display:flex;flex-direction:column}
+
+/* BGM 주크박스 */
+.juke{
+  padding:11px 12px 10px;
+  background:linear-gradient(180deg,#f5fbff 0%,#e3f3fb 100%);
+  border:1.5px solid #b3d8ec;border-radius:16px;
+  box-shadow:0 3px 0 #c7e2f0,0 16px 24px -16px rgba(48,92,122,.55);
+}
+.juke-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.juke-title{display:inline-flex;align-items:center;gap:5px;font-family:var(--ui);font-size:12px;font-weight:800;letter-spacing:.02em;color:#1d6d8e;line-height:1.3}
+.juke-title .note{font-size:13px;color:#e0674f}
+.juke-count{font-family:var(--mono);font-size:10.5px;font-weight:700;color:#5d95b0;letter-spacing:.02em}
+.juke-main{display:flex;align-items:center;gap:8px;padding:5px 8px;background:#fff;border:1px solid #c5e1f0;border-radius:10px}
+.juke-disc{flex:0 0 auto;width:27px;height:27px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#e0674f 0 4px,#fff 4px 5.2px,#2f3a45 5.2px 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),0 2px 4px rgba(0,0,0,.18)}
+.juke-disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.13) 0 1px,transparent 1px 3px);animation:spin 4s linear infinite;animation-play-state:paused}
+.juke.is-playing .juke-disc::before{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.juke-select-wrap{position:relative;flex:1 1 auto;min-width:0}
+.juke-select{-webkit-appearance:none;appearance:none;display:block;width:100%;height:26px;margin:0;padding:0 20px 0 0;border:0;background:transparent;font-family:var(--ui);font-size:15px;font-weight:800;letter-spacing:-.01em;color:#2f3a41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.juke-select:focus-visible{outline:2px solid var(--cy-deep);outline-offset:2px;border-radius:6px}
+.juke-select-wrap::after{content:"";position:absolute;right:5px;top:50%;width:6px;height:6px;border-right:2px solid var(--cy-deep);border-bottom:2px solid var(--cy-deep);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.juke-controls{display:flex;align-items:center;gap:3px;margin-top:8px}
+.jb{width:28px;height:28px;padding:0;border:0;border-radius:999px;background:transparent;display:grid;place-items:center;color:#1f7896;cursor:pointer;transition:background .15s,transform .1s}
+.jb svg{display:block;width:15px;height:15px}
+.jb:hover{background:rgba(43,142,176,.16)}
+.jb:active{transform:scale(.93)}
+.jb:focus-visible{outline:2px solid var(--cy-deep);outline-offset:1px}
+.jb-play{width:34px;height:34px;background:#e0674f;color:#fff;box-shadow:0 2px 6px rgba(190,70,45,.4)}
+.jb-play:hover{background:#cb5340}
+.jb-play svg{width:16px;height:16px}
+.juke-time{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:700;color:#2c6480;font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+.juke-seek{-webkit-appearance:none;appearance:none;display:block;width:100%;height:16px;margin:6px 0 0;padding:0;background:transparent;cursor:pointer;outline:none;touch-action:pan-y}
+.juke-seek::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(to right,#e0674f 0 var(--fill,0%),#fff var(--fill,0%) 100%);box-shadow:inset 0 0 0 1px #b3d8ec}
+.juke-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:11px;height:11px;margin-top:-3.5px;border-radius:50%;background:#e0674f;border:2px solid #fff;box-shadow:0 0 0 1px rgba(190,70,45,.4)}
+.juke-seek::-moz-range-track{height:4px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px #b3d8ec}
+.juke-seek::-moz-range-progress{height:4px;border-radius:99px;background:#e0674f}
+.juke-seek::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#e0674f;border:2px solid #fff}
+.juke-seek:focus-visible{outline:2px solid var(--cy-deep);outline-offset:2px;border-radius:6px}
+.juke-credit{margin:4px 0 0;font-family:var(--ui);font-size:10px;line-height:1.45;color:#5b8aa5;text-align:center}
+
+/* 싸이월드 청록-블루 탭 */
+.tabs{display:flex;flex-direction:column;gap:7px;margin-top:16px}
+.tab{
+  position:relative;display:block;width:100%;margin:0;padding:10px 14px 10px 34px;text-align:left;
+  border:1px solid #17617e;border-radius:9px;
+  font-family:var(--ui);font-size:14.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;color:#fff;
+  background:linear-gradient(180deg,#4baccf 0%,#2c8eb1 48%,#1f7a9c 100%);
+  box-shadow:0 2px 0 #17607e,inset 0 1px 0 rgba(255,255,255,.45);
+  cursor:pointer;transition:transform .12s,filter .15s,box-shadow .12s;
+}
+.tab::before{content:"";position:absolute;left:14px;top:50%;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);transform:translateY(-50%)}
+.tab:hover{filter:brightness(1.07);transform:translateX(2px)}
+.tab:focus-visible{outline:2px solid var(--cy-deep);outline-offset:2px}
+.tab[aria-selected="true"]{
+  background:linear-gradient(180deg,#69cbe8 0%,#34a2c8 48%,#2188ad 100%);
+  box-shadow:0 0 0 2px #fff,0 3px 0 #17607e,inset 0 1px 0 rgba(255,255,255,.6);
+  transform:translateX(3px);font-weight:900;
+}
+.tab[aria-selected="true"]::before{background:#ffb347;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.tab[aria-selected="true"]:hover{transform:translateX(3px)}
+.tab .t-sub{margin-left:4px;font-family:var(--mono);font-size:9.5px;font-weight:700;opacity:.8}
+
+/* 노란 포스트잇 */
+.postit{
+  position:relative;margin-top:20px;padding:21px 15px 17px;border-radius:2px 2px 7px 2px;
+  background:linear-gradient(180deg,#fff39d 0%,#ffe878 100%);
+  box-shadow:0 12px 20px -12px rgba(90,70,20,.5),0 1px 0 #e8cf5f;
+  transform:rotate(1.6deg);
+}
+.postit::before{content:"";position:absolute;top:-10px;left:50%;width:68px;height:20px;transform:translateX(-50%) rotate(-2deg);background:repeating-linear-gradient(48deg,rgba(214,190,238,.88) 0 6px,rgba(235,224,250,.88) 6px 12px);box-shadow:0 1px 2px rgba(80,60,20,.12);clip-path:polygon(0 12%,3% 2%,8% 14%,12% 3%,50% 5%,88% 2%,92% 13%,97% 3%,100% 12%,100% 88%,97% 98%,92% 86%,88% 97%,50% 95%,12% 98%,8% 86%,3% 97%,0 88%)}
+.postit::after{content:"";position:absolute;right:0;bottom:0;width:18px;height:18px;background:linear-gradient(135deg,#ffe878 48%,#dcc050 50%);border-radius:0 0 7px 0}
+.postit h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-family:var(--hand);font-weight:700;font-size:24px;line-height:1.2;color:#5b4608}
+.postit h3 svg{width:18px;height:18px;flex:0 0 auto}
+.postit ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.postit li{display:flex;align-items:center;gap:8px;font-family:var(--hand);font-weight:700;font-size:19px;line-height:1.3;color:#4f3f12}
+.pt-check{flex:0 0 auto;width:17px;height:17px;border:1.8px solid #7d6415;border-radius:3px;background:#fffae0;display:grid;place-items:center}
+.pt-check svg{width:11px;height:11px;display:block}
+
+/* ---------- 바깥 안내 ---------- */
+.stage-note{margin:20px auto 0;text-align:center;font-family:var(--ui);font-size:12px;line-height:1.8;color:#7d6a50}
+.stage-note b{font-weight:800;color:#5f4d38}
+.stage-note a{font-weight:800;color:#b2482f;text-decoration:none}
+.stage-note a:hover{text-decoration:underline}
+
+/* ============================================================
+   좁은 데스크톱 (941~1180px)
+   ============================================================ */
+@media (max-width:1180px) and (min-width:941px){
+  .stage{padding:22px 16px 26px}
+  .book-area{grid-template-columns:minmax(0,1fr) 200px;gap:16px}
+  .book{grid-template-columns:206px 34px minmax(0,1fr);padding:6px}
+  .leaf-left{padding:14px 12px 14px 14px}
+  .leaf-right{padding:20px 20px 24px}
+  .ti-line{font-size:16.5px;white-space:normal}
+  .ti-line .ti-star{display:none}
+  .cal .day{width:20px;height:20px;line-height:20px}
+  .rframe{width:70px}
+  .diary-body{font-size:14.5px}
+  .diary-title{font-size:36px}
+  .polaroids{gap:20px 22px;padding-left:6px}
+  .polaroid{width:172px}
+  .polaroid figcaption{font-size:19px}
+  .polaroid-sticker{width:72px}
+  .sticker-star{width:44px;right:20px;top:76px}
+  .juke{padding:10px 10px 9px}
+  .tab{padding:9px 10px 9px 30px;font-size:13.5px}
+  .tab::before{left:11px}
+  .postit{padding:20px 12px 15px}
+  .postit li{font-size:17px}
+}
+
+/* ============================================================
+   모바일 · 1단 다이어리 카드 (940px 이하)
+   BGM → 프로필 헤더 → 다이어리 → 포스트잇 → 가로 탭 5개
+   ============================================================ */
+@media (max-width:940px){
+  .stage{padding:18px 12px 26px}
+  .desk-head{justify-content:flex-start;gap:8px 14px;padding:0 4px 12px}
+  .logo-mark{width:32px;height:32px}
+  .logo-mark svg{width:18px;height:18px}
+  .logo-text{font-size:29px}
+  .counter{font-size:10.5px;padding:4px 10px;gap:6px}
+  .counter small{font-size:9px}
+
+  .book-area{
+    display:flex;flex-direction:column;gap:12px;
+    max-width:560px;margin:0 auto;padding:16px 13px 15px;
+    background-color:var(--paper);
+    background-image:var(--grain);
+    background-size:180px 180px;
+    border:1.5px solid #e2d1b1;border-radius:20px;
+    box-shadow:0 2px 0 #e9dcc3,0 22px 38px -22px rgba(80,55,25,.55);
+  }
+  .book{display:contents}
+  .sidebar{display:contents}
+  .spine{display:none}
+  .leaf{background:transparent !important;border-radius:0;box-shadow:none}
+
+  /* 1. BGM 주크박스 */
+  .juke{order:1;width:100%;padding:10px 12px 9px}
+  .juke-credit{font-size:10.5px}
+
+  /* 2. 프로필 헤더 */
+  .leaf-left{order:2;display:flex;padding:2px 3px 13px;border-bottom:1.5px dashed #e3d2b2}
+  .leaf-left .left-sep,
+  .leaf-left .miniroom,
+  .leaf-left .left-menu,
+  .leaf-left .calendar,
+  .leaf-left .pado,
+  .leaf-left .whatsnew{display:none}
+  .ti-line{font-size:19px}
+  .profile-mini{margin-top:7px}
+  .avatar{width:54px;height:54px;border-radius:14px}
+  .pm-name{font-size:23px}
+  .pm-site{font-size:11.5px}
+
+  /* 3. 다이어리 메인 */
+  .leaf-right{order:3;padding:2px 3px 0}
+  .diary-top{padding-bottom:8px}
+  .diary-label{font-size:12px}
+  .diary-date{font-size:13px;gap:5px}
+  .sun{width:23px;height:23px}
+  .diary-title{font-size:34px;margin:12px 0 5px}
+  .diary-title.p-title{font-size:31px}
+  .diary-lead{font-size:16.5px;line-height:1.65}
+  .diary-body{font-size:14.5px;line-height:1.92}
+  .diary-actions{margin-top:13px;gap:8px}
+  .btn-diary{padding:8px 15px;font-size:12.5px}
+  .sticker-star{display:none}
+  .polaroids{gap:12px 8px;margin:16px 0 4px;padding:8px 2px 2px;justify-content:center}
+  .polaroid{width:calc(50% - 6px);max-width:170px;padding:7px 7px 0}
+  .polaroid:nth-child(2){margin-top:8px}
+  .polaroid::before{width:60px;height:18px;top:-9px}
+  .polaroid figcaption{font-size:17.5px;padding:6px 2px 8px;min-height:38px}
+  .polaroid-sticker{display:none}
+  .comments{margin-top:16px;padding-top:12px}
+  .comments-title{font-size:12px}
+  .hearts{font-size:10px;letter-spacing:2px}
+  .comment{gap:8px}
+  .c-av{width:26px;height:26px;font-size:12px}
+  .c-text{font-size:13.5px;line-height:1.75}
+  .c-time{font-size:9.5px}
+  .kit-shot{padding:7px}
+  .kit-facts li{font-size:13.5px}
+  .chips li{font-size:11.5px;padding:4px 10px}
+  .post-card{padding:15px 15px}
+  .post-card h3{font-size:22px}
+  .post-card p{font-size:13.5px}
+
+  /* 4. 노란 포스트잇 */
+  .postit{order:4;margin-top:8px;padding:19px 15px 15px;transform:rotate(.9deg);align-self:center;width:min(100%,330px)}
+  .postit h3{font-size:22px}
+  .postit li{font-size:18px}
+
+  /* 5. 가로 탭 5개 */
+  .tabs{order:5;flex-direction:row;flex-wrap:nowrap;gap:5px;margin-top:2px;padding:2px 0 3px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:1 1 auto;width:auto;min-width:0;padding:8px 6px;text-align:center;border-radius:999px;font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;box-shadow:2px 2px 0 rgba(80,110,125,.22)}
+  .tab::before{display:none}
+  .tab[aria-selected="true"]{transform:none;box-shadow:0 0 0 2px #fff,2px 2px 0 rgba(23,96,126,.35);font-weight:800}
+  .tab[aria-selected="true"]:hover{transform:none}
+  .tab:hover{transform:none}
+  .stage-note{padding:0 6px;font-size:11.5px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .juke-disc::before,.sun-rays{animation:none}
+  .btn-diary,.tab,.jb,.polaroid,.mlink,.pado-link{transition:none}
+  .btn-diary:hover,.btn-diary:active,.tab:hover,.polaroid:hover,.pado-link:hover{transform:none}
+  .polaroid:hover{transform:rotate(-3.2deg)}
+  .polaroid:nth-child(2):hover{transform:rotate(2.6deg)}
+}
+</style>
 </head>
 <body>
-<header class="site-header">
-  <a class="logo" href="./">슬릿 모션 <span>SLIT MOTION</span></a>
-  <nav>
-    <a href="kits.html">무료 키트</a>
-    <a href="gallery.html">갤러리</a>
-    <a href="lab.html">체험기</a>
-    <a href="story.html">이야기</a>
-  </nav>
-</header>
+<div class="stage">
 
-<main>
-  <section class="hero">
-    <p class="eyebrow">별이 작가의 슬릿 모션</p>
-    <h1>종이를 인쇄하고 잘라<br>그림을 움직여 보세요.</h1>
-    <p class="lead">그림을 잘게 번갈아 넣고, 구멍 뚫린 슬릿 판을 옆으로 밀면 — 멈춰 있던 그림이 살아 움직입니다. 뛰는 양, 윙크하는 별, 반짝이는 글씨까지. 배터리도, 앱도 필요 없어요.</p>
-    <p class="hero-actions">
-      <a class="button" href="kits.html">무료 키트 보기</a>
-      <a class="button ghost" href="gallery.html">갤러리</a>
-    </p>
-  </section>
-
-  <section id="about" class="section">
-    <h2>슬릿 모션이 뭐예요?</h2>
-    <div class="steps">
-      <div class="step">
-        <span class="num">1</span>
-        <h3>그림을 번갈아 끼웁니다</h3>
-        <p>한 장은 서 있는 양, 한 장은 깡총 뛰는 양. 아주 가는 세로 띠로 잘라 번갈아 넣으면 한 장의 그림이 됩니다. 그림을 한 장 더 늘리면 움직임을 더 매끄럽게 이어 갈 수 있어요.</p>
-      </div>
-      <div class="step">
-        <span class="num">2</span>
-        <h3>같은 폭의 슬릿 판을 올립니다</h3>
-        <p>띠 모양 구멍이 번갈아 뚫린 슬릿 판을 올리고 옆으로 밀면, 한 칸마다 다른 그림의 띠가 정확히 드러납니다.</p>
-      </div>
-      <div class="step">
-        <span class="num">3</span>
-        <h3>눈이 움직임을 만듭니다</h3>
-        <p>비밀은 띠의 폭이 서로 똑같다는 것. 슬릿 폭에 대한 그림 띠 폭의 비가 1대 1이면 두 장, 2대 1이면 세 장이 차례로 보여요. 이 비는 얼마든지 늘릴 수 있고, 그림 장수가 많을수록 움직임이 매끄러워집니다.</p>
-      </div>
+  <!-- ================= 데스크 상단 바 ================= -->
+  <header class="desk-head">
+    <div class="brand">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 6 6.6.7-4.9 4.4 1.3 6.5L12 16.9 6.1 20l1.3-6.5L2.5 9.1l6.6-.7z" fill="#fff"/></svg>
+      </span>
+      <span class="logo-text">슬릿모션</span>
     </div>
-    <h3 class="name-q">슬릿 판? 그게 뭐예요?</h3>
-    <p class="name-note">이름도 원리 그대로예요. 슬릿은 가늘게 갈라진 틈, 판은 그림 위에 얹는 종이 한 장, 모션은 움직임입니다.<br>
-그림 위에 얹어 가는 틈으로만 들여다보게 하는 종이 판이 <strong>슬릿 판</strong>, 그 틈을 옆으로 밀면 멈춰 있던 그림이 살아 움직이니 이 놀이를 <strong>슬릿 모션</strong>이라고 부릅니다.</p>
-  </section>
-</main>
+    <div class="counter" title="방문자 수는 분위기용 예시 숫자입니다">
+      <span>TODAY <b>27</b></span><span aria-hidden="true">|</span><span>TOTAL 2,027</span><small>* 예시 숫자</small>
+    </div>
+  </header>
 
-<footer class="site-footer">
-  <p>슬릿 모션 · 별이 작가 · <a href="https://slitmotion.com">slitmotion.com</a></p>
-</footer>
-<script src="assets/js/player.js" defer></script>
+  <div class="book-area">
+
+    <!-- ================= 펼쳐진 스프링 다이어리 ================= -->
+    <div class="book">
+
+      <!-- ---------- 왼쪽 페이지 ---------- -->
+      <aside class="leaf leaf-left" aria-label="다이어리 왼쪽 칸 · 프로필과 메뉴">
+        <p class="today-is"><span class="ti-k">TODAY IS ..</span><span class="ti-star" aria-hidden="true">★</span></p>
+        <p class="ti-line">좋은 일이 생길 것 같은 날 <span class="ti-star" aria-hidden="true">★</span></p>
+        <hr class="left-sep">
+
+        <div class="profile-mini">
+          <div class="avatar">
+            <svg viewBox="0 0 120 120" role="img" aria-label="하늘색 바탕에 웃고 있는 노란 별">
+              <defs>
+                <linearGradient id="av-sky2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#b9e2f8"/><stop offset="1" stop-color="#ecf8ff"/>
+                </linearGradient>
+                <linearGradient id="av-star2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe66d"/><stop offset="1" stop-color="#ffcb3d"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="120" fill="url(#av-sky2)"/>
+              <ellipse cx="18" cy="102" rx="22" ry="8" fill="#fff" opacity=".85"/>
+              <ellipse cx="101" cy="20" rx="17" ry="6" fill="#fff" opacity=".9"/>
+              <polygon points="60,15 71.5,41.2 99.9,44 78.5,63 84.7,91 60,76.5 35.3,91 41.5,63 20.1,44 48.5,41.2"
+                       fill="url(#av-star2)" stroke="#f2b21d" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+              <ellipse cx="50" cy="58" rx="2.7" ry="3.5" fill="#4a3510"/>
+              <ellipse cx="70" cy="58" rx="2.7" ry="3.5" fill="#4a3510"/>
+              <ellipse cx="45" cy="65" rx="3.6" ry="2.2" fill="#ff9b88" opacity=".85"/>
+              <ellipse cx="75" cy="65" rx="3.6" ry="2.2" fill="#ff9b88" opacity=".85"/>
+              <path d="M53.5 64.5 q6.5 6 13 0" fill="none" stroke="#4a3510" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M98 76 l1.5 3.8 3.8 1.5 -3.8 1.5 -1.5 3.8 -1.5 -3.8 -3.8 -1.5 3.8 -1.5z" fill="#fff"/>
+              <path d="M16 28 l1.1 2.8 2.8 1.1 -2.8 1.1 -1.1 2.8 -1.1 -2.8 -2.8 -1.1 2.8 -1.1z" fill="#fff" opacity=".9"/>
+            </svg>
+          </div>
+          <div>
+            <p class="pm-name">별이 작가</p>
+            <a class="pm-site" href="./">slitmotion.com</a>
+          </div>
+        </div>
+
+        <!-- 미니룸 -->
+        <div class="miniroom">
+          <p class="lsec-title">MINI ROOM <span>작은 방</span></p>
+          <div class="room" role="img" aria-label="하늘색 벽과 나무 바닥의 작은 방에 걸린 두 작품 액자 — 깡총 뛰는 양과 윙크하는 별">
+            <div class="room-wall">
+              <figure class="rframe r1">
+                <img src="assets/images/sheep-2027-v2.gif" alt="" width="540" height="540" loading="eager">
+              </figure>
+              <figure class="rframe r2">
+                <img src="assets/images/wink.gif" alt="" width="540" height="540" loading="eager">
+              </figure>
+            </div>
+            <div class="room-floor" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- 메뉴 리스트 -->
+        <nav class="left-menu" aria-label="다이어리 목차">
+          <p class="lsec-title">MENU <span>다이어리 목차</span></p>
+          <ul class="menu-list">
+            <li><button type="button" class="mlink is-active" data-tablink="home" aria-current="true"><span>홈</span><span class="m-num">01</span></button></li>
+            <li><button type="button" class="mlink" data-tablink="kits"><span>무료 키트<span class="m-new">NEW</span></span><span class="m-num">02</span></button></li>
+            <li><button type="button" class="mlink" data-tablink="gallery"><span>갤러리</span><span class="m-num">03</span></button></li>
+            <li><button type="button" class="mlink" data-tablink="lab"><span>체험기</span><span class="m-num">04</span></button></li>
+            <li><button type="button" class="mlink" data-tablink="story"><span>이야기</span><span class="m-num">05</span></button></li>
+          </ul>
+        </nav>
+
+        <!-- 작은 달력 -->
+        <div class="calendar">
+          <p class="lsec-title">CALENDAR <span>2027년 1월</span></p>
+          <div class="cal" role="img" aria-label="2027년 1월 달력, 2일 토요일에 동그라미">
+            <span class="dow sun">일</span><span class="dow">월</span><span class="dow">화</span><span class="dow">수</span><span class="dow">목</span><span class="dow">금</span><span class="dow sat">토</span>
+            <span class="day sun out">27</span><span class="day out">28</span><span class="day out">29</span><span class="day out">30</span><span class="day out">31</span><span class="day">1</span><span class="day sat today">2</span>
+            <span class="day sun">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span><span class="day">8</span><span class="day sat">9</span>
+            <span class="day sun">10</span><span class="day">11</span><span class="day">12</span><span class="day">13</span><span class="day">14</span><span class="day">15</span><span class="day sat">16</span>
+            <span class="day sun">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day sat">23</span>
+            <span class="day sun">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span><span class="day">29</span><span class="day sat">30</span>
+            <span class="day sun">31</span><span class="day">&nbsp;</span><span class="day">&nbsp;</span><span class="day">&nbsp;</span><span class="day">&nbsp;</span><span class="day">&nbsp;</span><span class="day">&nbsp;</span>
+          </div>
+        </div>
+
+        <!-- 파도타기 -->
+        <div class="pado">
+          <p class="lsec-title">파도타기 <span>패밀리 사이트</span></p>
+          <a class="pado-link" href="https://kitschool.com" target="_blank" rel="noopener">
+            <i class="ic-k" aria-hidden="true">K</i>
+            <span><b>키트스쿨</b><small>kitschool.com</small></span>
+          </a>
+          <a class="pado-link" href="https://seedingkit.com" target="_blank" rel="noopener">
+            <i class="ic-s" aria-hidden="true">S</i>
+            <span><b>씨딩 키트</b><small>seedingkit.com</small></span>
+          </a>
+        </div>
+
+        <!-- WHAT'S NEW -->
+        <div class="whatsnew">
+          <p class="lsec-title">WHAT'S NEW <span>짧은 메모</span></p>
+          <ul class="wn-list">
+            <li><time datetime="2027-01-02">01.02</time><span>BGM 네 곡 담음</span></li>
+            <li><time datetime="2027-01-01">01.01</time><span>무료 키트 「양과 2027」 10판</span></li>
+            <li><time datetime="2026-12-31">12.31</time><span>slitmotion.com 개장</span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- ---------- 가운데 세로 스프링 링 ---------- -->
+      <div class="spine" aria-hidden="true">
+        <svg class="rings" width="100%" height="100%" focusable="false">
+          <defs>
+            <linearGradient id="wireSide" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#66717a"/>
+              <stop offset=".22" stop-color="#eef2f4"/>
+              <stop offset=".46" stop-color="#a3adb4"/>
+              <stop offset=".72" stop-color="#e9eef1"/>
+              <stop offset="1" stop-color="#6b767e"/>
+            </linearGradient>
+            <linearGradient id="wireVert" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".25" stop-color="#cdd5da"/>
+              <stop offset=".55" stop-color="#8f9aa2"/>
+              <stop offset=".8" stop-color="#c3ccd1"/>
+              <stop offset="1" stop-color="#758088"/>
+            </linearGradient>
+            <pattern id="ringPair" width="42" height="36" y="5" patternUnits="userSpaceOnUse">
+              <!-- 종이 구멍 -->
+              <ellipse cx="2.6" cy="18" rx="3.2" ry="4" fill="#4f3a20" opacity=".42"/>
+              <ellipse cx="39.4" cy="18" rx="3.2" ry="4" fill="#4f3a20" opacity=".42"/>
+              <!-- 링 그림자 -->
+              <ellipse cx="21" cy="25.2" rx="15.5" ry="3" fill="#563a1c" opacity=".17"/>
+              <!-- 철사 두 가닥(2개씩 묶인 링) 아래쪽 어두운 테 -->
+              <ellipse cx="14.5" cy="18.4" rx="8.1" ry="8.7" fill="none" stroke="#4f5a62" stroke-width="4" opacity=".5"/>
+              <ellipse cx="27.5" cy="18.4" rx="8.1" ry="8.7" fill="none" stroke="#4f5a62" stroke-width="4" opacity=".5"/>
+              <!-- 금속 광택 본 테 -->
+              <ellipse cx="14.5" cy="17.4" rx="8.1" ry="8.7" fill="none" stroke="url(#wireSide)" stroke-width="3"/>
+              <ellipse cx="27.5" cy="17.4" rx="8.1" ry="8.7" fill="none" stroke="url(#wireSide)" stroke-width="3"/>
+              <!-- 위쪽 하이라이트 -->
+              <path d="M8.4 13.4 A8.1 8.7 0 0 1 15.4 8.8" fill="none" stroke="#ffffff" stroke-width="1.15" stroke-linecap="round" opacity=".9"/>
+              <path d="M21.4 13.4 A8.1 8.7 0 0 1 28.4 8.8" fill="none" stroke="#ffffff" stroke-width="1.15" stroke-linecap="round" opacity=".9"/>
+              <!-- 아래쪽 반사 -->
+              <path d="M9.6 22.8 A8.1 8.7 0 0 0 14.2 25.4" fill="none" stroke="#e8eef1" stroke-width=".9" stroke-linecap="round" opacity=".65"/>
+              <path d="M22.6 22.8 A8.1 8.7 0 0 0 27.2 25.4" fill="none" stroke="#e8eef1" stroke-width=".9" stroke-linecap="round" opacity=".65"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#ringPair)"/>
+        </svg>
+      </div>
+
+      <!-- ---------- 오른쪽 페이지 (넓은 메인 다이어리) ---------- -->
+      <section class="leaf leaf-right" aria-label="다이어리 오른쪽 칸 · 오늘의 기록">
+
+        <!-- 홈 -->
+        <div class="panel" id="panel-home" data-panel="home" role="tabpanel" aria-labelledby="tab-home">
+          <svg class="sticker-star" viewBox="0 0 100 100" aria-hidden="true">
+            <polygon points="50,6 63,34 94,38 71,60 77,91 50,75 23,91 29,60 6,38 37,34" fill="#ffd94a" stroke="#f0b429" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M33 33 L42 18" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <circle cx="40" cy="52" r="3.4" fill="#7a5a12"/><circle cx="60" cy="52" r="3.4" fill="#7a5a12"/>
+            <path d="M44 60 Q50 66 56 60" fill="none" stroke="#7a5a12" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+
+          <div class="diary-top">
+            <span class="diary-label">다이어리</span>
+            <time class="diary-date" datetime="2027-01-02">
+              <span>2027.01.02 <b>토요일</b></span>
+              <svg class="sun" viewBox="0 0 40 40" aria-hidden="true">
+                <g class="sun-rays" stroke="#f0a31e" stroke-width="2.6" stroke-linecap="round">
+                  <line x1="20" y1="2.5" x2="20" y2="7.6"/><line x1="20" y1="32.4" x2="20" y2="37.5"/>
+                  <line x1="2.5" y1="20" x2="7.6" y2="20"/><line x1="32.4" y1="20" x2="37.5" y2="20"/>
+                  <line x1="7.6" y1="7.6" x2="11.4" y2="11.4"/><line x1="28.6" y1="28.6" x2="32.4" y2="32.4"/>
+                  <line x1="32.4" y1="7.6" x2="28.6" y2="11.4"/><line x1="11.4" y1="28.6" x2="7.6" y2="32.4"/>
+                </g>
+                <circle cx="20" cy="20" r="8.6" fill="#ffd34d" stroke="#f0a31e" stroke-width="2.2"/>
+                <circle cx="17" cy="17.2" r="2.1" fill="#fff3b0" opacity=".92"/>
+              </svg>
+            </time>
+          </div>
+
+          <h1 class="diary-title">슬릿 모션 <span class="t-accent marker">다이어리</span></h1>
+          <p class="diary-lead">종이를 인쇄하고 잘라 <span class="marker">그림을 움직여 보세요</span>.</p>
+          <p class="diary-body">그림을 잘게 번갈아 넣고, 구멍 뚫린 슬릿 판을 옆으로 밀면 — 멈춰 있던 그림이 살아 움직입니다. 뛰는 양, 윙크하는 별, 반짝이는 글씨까지. 배터리도, 앱도 필요 없어요.</p>
+
+          <p class="diary-actions">
+            <button type="button" class="btn-diary btn-primary" data-goto="kits">무료 키트 보기 →</button>
+            <button type="button" class="btn-diary btn-ghost" data-goto="gallery">갤러리 구경</button>
+          </p>
+
+          <div class="polaroids">
+            <figure class="polaroid">
+              <img src="assets/images/sheep-2027-v2.gif" alt="슬릿 모션으로 만든 깡총 뛰는 양과 2027 그림" width="540" height="540" loading="eager">
+              <figcaption>깡총 뛰는 양!</figcaption>
+            </figure>
+            <figure class="polaroid">
+              <img src="assets/images/wink.gif" alt="슬릿 모션으로 만든 윙크하는 노란 별 그림" width="540" height="540" loading="eager">
+              <figcaption>반짝반짝 별</figcaption>
+            </figure>
+            <svg class="polaroid-sticker" viewBox="0 0 120 112" aria-hidden="true">
+              <defs>
+                <linearGradient id="hrt" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff8a9b"/><stop offset="1" stop-color="#e2475f"/>
+                </linearGradient>
+              </defs>
+              <path d="M60 104 C20 76 6 56 6 36 C6 18 20 6 36 6 C47 6 56 12 60 22 C64 12 73 6 84 6 C100 6 114 18 114 36 C114 56 100 76 60 104Z" fill="url(#hrt)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M24 34 C25 22 34 16 44 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+              <text x="60" y="68" text-anchor="middle" font-family="Gaegu" font-weight="700" font-size="31" fill="#fff">설렘</text>
+            </svg>
+          </div>
+
+          <section class="comments" aria-labelledby="comment-title">
+            <div class="comments-head">
+              <h2 class="comments-title" id="comment-title">COMMENT <span class="cm-dot">·</span> 작업 메모 <span class="cm-count">(3)</span></h2>
+              <span class="hearts" aria-hidden="true">♥ ♥ ♥ ♥ ♥</span>
+            </div>
+            <ul class="comment-list">
+              <li class="comment">
+                <span class="c-av" aria-hidden="true">별</span>
+                <div class="c-body">
+                  <div class="c-meta"><span class="c-name">별이 작가</span><time class="c-time" datetime="2027-01-02T09:10">2027.01.02 09:10</time></div>
+                  <p class="c-text">주크박스에 <b>네 곡</b>을 담았어요. 달빛 자장가 · 햇살 아침 · 나른한 오후 · 오후 햇살. 모두 별이 작가의 AI 생성 연주곡이에요.</p>
+                </div>
+              </li>
+              <li class="comment">
+                <span class="c-av" aria-hidden="true">별</span>
+                <div class="c-body">
+                  <div class="c-meta"><span class="c-name">별이 작가</span><time class="c-time" datetime="2027-01-01T14:30">2027.01.01 14:30</time></div>
+                  <p class="c-text">무료 키트 <b>「양과 2027」 10판</b>을 올렸어요. A4 두 장, 슬릿 판 윗변을 접는 선에 맞춰 올리면 하늘과 풀 경계가 딱 맞아요.</p>
+                </div>
+              </li>
+              <li class="comment">
+                <span class="c-av" aria-hidden="true">별</span>
+                <div class="c-body">
+                  <div class="c-meta"><span class="c-name">별이 작가</span><time class="c-time" datetime="2026-12-31T18:00">2026.12.31 18:00</time></div>
+                  <p class="c-text"><b>slitmotion.com</b>이 문을 열었어요. 홈 · 무료 키트 · 갤러리 · 체험기 · 이야기 다섯 갈래예요.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="comments-foot">
+              <button type="button" class="write-btn" data-goto="story" aria-label="이야기 탭으로 이동">WRITE</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 무료 키트 -->
+        <div class="panel" id="panel-kits" data-panel="kits" role="tabpanel" aria-labelledby="tab-kits" hidden>
+          <div class="diary-top">
+            <span class="diary-label">무료 키트</span>
+            <span class="diary-date"><span>2027.01.01 <b>10판</b></span></span>
+          </div>
+          <h2 class="diary-title p-title">양과 <span class="t-accent marker">2027</span></h2>
+          <p class="diary-lead">인쇄해서 바로 만들어 보세요.</p>
+          <p class="diary-body">도안 파일을 내려받아 A4 용지에 인쇄하면 종이와 칼만으로 만들 수 있습니다. 도안 위에 슬릿 판을 옆으로 밀면 양이 깡총!</p>
+          <figure class="kit-shot">
+            <img src="assets/images/free-kit-sim.jpg" alt="슬릿 판을 미는 칸에 따라 2027 숫자와 양이 커졌다 작아지며 움직이는 시뮬레이션" width="1100" height="286" loading="lazy">
+            <figcaption>슬릿 판을 한 칸씩 밀면 2027과 양이 살아 움직여요.</figcaption>
+          </figure>
+          <span class="kit-tag">2027 · 정미년 기념</span>
+          <ul class="kit-facts">
+            <li><span><b>A4 두 장</b> — 1쪽 도안, 2쪽 슬릿 판</span></li>
+            <li><span><b>정사각형 창 108.5mm</b>, 띠 폭 4.5mm</span></li>
+            <li><span><b>윗변 맞추기</b> — 슬릿 판 윗변을 접는 선에 맞춰 올려요</span></li>
+          </ul>
+          <p class="diary-actions">
+            <a class="btn-diary btn-primary" href="assets/files/byeori-slitmotion-free-kit-sheep-2027.pdf" download>무료 키트 PDF 받기 ↓</a>
+          </p>
+        </div>
+
+        <!-- 갤러리 -->
+        <div class="panel" id="panel-gallery" data-panel="gallery" role="tabpanel" aria-labelledby="tab-gallery" hidden>
+          <div class="diary-top">
+            <span class="diary-label">갤러리</span>
+            <span class="diary-date"><span>움직이는 그림 <b>2점</b></span></span>
+          </div>
+          <h2 class="diary-title p-title">움직이는 <span class="t-accent marker">그림들</span></h2>
+          <p class="diary-lead">슬릿 모션으로 만든 작품을 모았습니다.</p>
+          <p class="diary-body">가만히 보면 한 장의 그림이지만, 슬릿 판을 옆으로 밀면 이야기가 살아 움직입니다.</p>
+          <div class="polaroids">
+            <figure class="polaroid">
+              <img src="assets/images/sheep-jump.gif" alt="깡총 뛰는 양 — 슬릿 모션 작품" width="540" height="540" loading="lazy">
+              <figcaption>깡총 뛰는 양!</figcaption>
+            </figure>
+            <figure class="polaroid">
+              <img src="assets/images/wink.gif" alt="윙크하는 별 — 슬릿 모션 작품" width="540" height="540" loading="lazy">
+              <figcaption>반짝반짝 별</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 체험기 -->
+        <div class="panel" id="panel-lab" data-panel="lab" role="tabpanel" aria-labelledby="tab-lab" hidden>
+          <div class="diary-top">
+            <span class="diary-label">체험기</span>
+            <span class="diary-date"><span>손가락으로 <b>밀어 보기</b></span></span>
+          </div>
+          <h2 class="diary-title p-title">손가락으로 <span class="t-accent marker">밀어 보기</span></h2>
+          <p class="diary-lead">손가락으로 밀어 보는 슬릿 모션 체험기</p>
+          <p class="diary-body">화면 속 슬릿 판을 좌우로 쓱 밀어 보세요. 실제 인쇄 기준으로 계산한 108.5mm 정사각형 창에 24줄을 넣으면 띠 하나가 4.5mm — 가정용 칼로도 오려 볼 수 있는 간격이에요.</p>
+          <ul class="chips">
+            <li>도안 고르기 · 양과 2027 / 윙크하는 별</li>
+            <li>재생 속도 1 · 2 · 3배속</li>
+            <li>슬릿 줄 수 16 · 24 · 32 · 40줄</li>
+            <li>슬릿 판 색 · 검정 필름 / 반투명</li>
+          </ul>
+          <p class="live-more">손가락으로 직접 밀어 보는 체험기는 <a href="lab.html">체험기 페이지 →</a>에서 이어집니다.</p>
+        </div>
+
+        <!-- 이야기 -->
+        <div class="panel" id="panel-story" data-panel="story" role="tabpanel" aria-labelledby="tab-story" hidden>
+          <div class="diary-top">
+            <span class="diary-label">이야기</span>
+            <span class="diary-date"><span>별이 작가의 <b>첫 글</b></span></span>
+          </div>
+          <h2 class="diary-title p-title">별이 작가의 <span class="t-accent marker">이야기</span></h2>
+          <p class="diary-lead">슬릿 모션을 만들며 알게 된 것들을 하나씩 적어 둡니다.</p>
+          <article class="post-card">
+            <p class="post-meta">2027 · 첫 글</p>
+            <h3>2027 양띠의 해, 슬릿 모션을 처음 시작하는 분들에게</h3>
+            <p>두 장의 그림이 번갈아 보이니까 우리 눈에는 양이 깡총 뛰는 것처럼 보여요. 슬릿 모션이 뭐예요, 라는 질문부터 차분히 풀어 둔 첫 글입니다.</p>
+            <a class="more" href="post-1.html">글 읽기 →</a>
+          </article>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- ---------- 오른쪽 바깥 칼럼 ---------- -->
+    <aside class="sidebar" aria-label="BGM 주크박스와 메뉴">
+
+      <!-- BGM 주크박스 -->
+      <section class="juke" id="juke" aria-label="배경 음악 주크박스">
+        <div class="juke-head">
+          <span class="juke-title"><span class="note" aria-hidden="true">♪</span>BGM 주크박스</span>
+          <span class="juke-count" id="juke-count">01/04</span>
+        </div>
+        <div class="juke-main">
+          <span class="juke-disc" aria-hidden="true"></span>
+          <div class="juke-select-wrap">
+            <select class="juke-select" id="juke-select" aria-label="곡 선택">
+              <option value="0">달빛 자장가</option>
+              <option value="1">햇살 아침</option>
+              <option value="2">나른한 오후</option>
+              <option value="3">오후 햇살</option>
+            </select>
+          </div>
+        </div>
+        <div class="juke-controls">
+          <button type="button" class="jb" id="juke-prev" aria-label="이전 곡" title="이전 곡">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 6h2.2v12H6.5z"/><path d="M18.5 6v12l-8.4-6z"/></svg>
+          </button>
+          <button type="button" class="jb jb-play" id="juke-play" aria-label="재생" title="재생">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          </button>
+          <button type="button" class="jb" id="juke-next" aria-label="다음 곡" title="다음 곡">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.3 6h2.2v12h-2.2z"/><path d="M5.5 6l8.4 6-8.4 6z"/></svg>
+          </button>
+          <span class="juke-time"><span id="juke-cur">0:00</span> / <span id="juke-dur">3:28</span></span>
+        </div>
+        <input type="range" class="juke-seek" id="juke-seek" min="0" max="208" step="1" value="0" aria-label="재생 위치">
+        <p class="juke-credit" id="juke-credit">별이 작가 · AI 생성 연주곡 · ▶를 누르면 재생돼요</p>
+        <audio id="juke-audio" preload="metadata" src="assets/audio/moonlight-lullaby.mp3"></audio>
+      </section>
+
+      <!-- 청록-블루 탭 -->
+      <nav class="tabs" role="tablist" aria-label="다이어리 메뉴" aria-orientation="vertical">
+        <button type="button" class="tab" id="tab-home" role="tab" data-tab="home" aria-selected="true" aria-controls="panel-home">홈</button>
+        <button type="button" class="tab" id="tab-kits" role="tab" data-tab="kits" aria-selected="false" aria-controls="panel-kits" tabindex="-1">무료 키트</button>
+        <button type="button" class="tab" id="tab-gallery" role="tab" data-tab="gallery" aria-selected="false" aria-controls="panel-gallery" tabindex="-1">갤러리</button>
+        <button type="button" class="tab" id="tab-lab" role="tab" data-tab="lab" aria-selected="false" aria-controls="panel-lab" tabindex="-1">체험기</button>
+        <button type="button" class="tab" id="tab-story" role="tab" data-tab="story" aria-selected="false" aria-controls="panel-story" tabindex="-1">이야기</button>
+      </nav>
+
+      <!-- 노란 포스트잇 -->
+      <div class="postit" aria-label="오늘의 다짐">
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z" fill="#e9a51e"/></svg>
+          오늘의 다짐!
+        </h3>
+        <ul>
+          <li><span class="pt-check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.4 L4.8 9 L10 2.8" fill="none" stroke="#c94a33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>가위 도안 만들기</li>
+          <li><span class="pt-check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.4 L4.8 9 L10 2.8" fill="none" stroke="#c94a33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>달리는 사람 구상</li>
+          <li><span class="pt-check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.4 L4.8 9 L10 2.8" fill="none" stroke="#c94a33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>4곡 BGM 듣기</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="stage-note">
+    © 슬릿 모션 · <a href="./">slitmotion.com</a><br>
+    방문자 수(TODAY · TOTAL)는 예시 숫자입니다.
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 탭 전환 (오른쪽 탭 · 왼쪽 메뉴 · 본문 버튼) ================= */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var menuLinks = Array.prototype.slice.call(document.querySelectorAll('[data-tablink]'));
+  var gotos = Array.prototype.slice.call(document.querySelectorAll('[data-goto]'));
+  var mqMobile = window.matchMedia('(max-width: 940px)');
+
+  function activate(name, opts) {
+    opts = opts || {};
+    var target = null;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && opts.focus) t.focus();
+    });
+    panels.forEach(function (p) {
+      var on = p.getAttribute('data-panel') === name;
+      p.hidden = !on;
+      if (on) target = p;
+    });
+    menuLinks.forEach(function (m) {
+      var on = m.getAttribute('data-tablink') === name;
+      m.classList.toggle('is-active', on);
+      if (on) m.setAttribute('aria-current', 'true'); else m.removeAttribute('aria-current');
+    });
+    if (opts.scroll && target && mqMobile.matches) {
+      try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { target.scrollIntoView(); }
+    }
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { activate(t.getAttribute('data-tab'), { scroll: true }); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) {
+        e.preventDefault();
+        activate(tabs[n].getAttribute('data-tab'), { focus: true });
+      }
+    });
+  });
+  menuLinks.forEach(function (m) {
+    m.addEventListener('click', function () { activate(m.getAttribute('data-tablink'), { scroll: true }); });
+  });
+  gotos.forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      e.preventDefault();
+      activate(g.getAttribute('data-goto'), { scroll: true });
+    });
+  });
+
+  /* ================= BGM 주크박스 ================= */
+  var TRACKS = [
+    { title: '달빛 자장가', file: 'assets/audio/moonlight-lullaby.mp3', duration: 208 },
+    { title: '햇살 아침', file: 'assets/audio/sunlight-morning.mp3', duration: 200 },
+    { title: '나른한 오후', file: 'assets/audio/lazy-afternoon.mp3', duration: 187 },
+    { title: '오후 햇살', file: 'assets/audio/afternoon-sunlight.mp3', duration: 185 }
+  ];
+  var CREDIT = '별이 작가 · AI 생성 연주곡 · ▶를 누르면 재생돼요';
+
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.8" y="5.5" width="3.8" height="13" rx="1"/><rect x="13.4" y="5.5" width="3.8" height="13" rx="1"/></svg>';
+
+  var juke = document.getElementById('juke');
+  var audio = document.getElementById('juke-audio');
+  var sel = document.getElementById('juke-select');
+  var playBtn = document.getElementById('juke-play');
+  var prevBtn = document.getElementById('juke-prev');
+  var nextBtn = document.getElementById('juke-next');
+  var seek = document.getElementById('juke-seek');
+  var curEl = document.getElementById('juke-cur');
+  var durEl = document.getElementById('juke-dur');
+  var countEl = document.getElementById('juke-count');
+  var creditEl = document.getElementById('juke-credit');
+
+  var idx = 0;
+  var seeking = false;
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmt(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.floor(sec);
+    return Math.floor(sec / 60) + ':' + pad2(sec % 60);
+  }
+
+  function getDuration() {
+    if (isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+    return TRACKS[idx].duration;
+  }
+
+  function paint() {
+    var playing = !audio.paused && !audio.ended;
+    juke.classList.toggle('is-playing', playing);
+    playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    playBtn.title = playing ? '일시정지' : '재생';
+    countEl.textContent = pad2(idx + 1) + '/' + pad2(TRACKS.length);
+    durEl.textContent = fmt(getDuration());
+    seek.max = String(Math.floor(getDuration()));
+    sel.value = String(idx);
+    if (sel.options[idx]) sel.options[idx].textContent = TRACKS[idx].title;
+  }
+
+  function paintTime(t) {
+    var d = getDuration();
+    if (!seeking) {
+      seek.value = String(Math.min(t, d));
+      seek.style.setProperty('--fill', d ? (100 * Math.min(t, d) / d).toFixed(2) + '%' : '0%');
+    }
+    curEl.textContent = fmt(t);
+  }
+
+  function tryPlay() {
+    var p = audio.play();
+    if (p && typeof p.catch === 'function') p.catch(function () { paint(); });
+  }
+
+  function load(i, autoplay) {
+    idx = (i + TRACKS.length) % TRACKS.length;
+    seeking = false;
+    creditEl.textContent = CREDIT;
+    audio.src = TRACKS[idx].file;
+    audio.load();
+    paint();
+    paintTime(0);
+    if (autoplay) tryPlay();
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (audio.paused) tryPlay(); else audio.pause();
+  });
+  prevBtn.addEventListener('click', function () { load(idx - 1, true); });
+  nextBtn.addEventListener('click', function () { load(idx + 1, true); });
+  sel.addEventListener('change', function () { load(Number(sel.value), true); });
+
+  seek.addEventListener('input', function () {
+    seeking = true;
+    var v = Number(seek.value);
+    var d = getDuration();
+    seek.style.setProperty('--fill', d ? (100 * v / d).toFixed(2) + '%' : '0%');
+    curEl.textContent = fmt(v);
+    try { if (audio.readyState >= 1) audio.currentTime = v; } catch (e) {}
+  });
+  seek.addEventListener('change', function () { seeking = false; paintTime(audio.currentTime); });
+
+  audio.addEventListener('play', paint);
+  audio.addEventListener('pause', paint);
+  audio.addEventListener('timeupdate', function () { if (!seeking) paintTime(audio.currentTime); });
+  audio.addEventListener('loadedmetadata', function () { paint(); paintTime(audio.currentTime || 0); });
+  audio.addEventListener('durationchange', function () { if (audio.readyState >= 1) paint(); });
+  audio.addEventListener('ended', function () { load(idx + 1, true); });
+  audio.addEventListener('error', function () { creditEl.textContent = '음원을 불러오지 못했어요'; });
+
+  paint();
+  paintTime(0);
+})();
+</script>
 </body>
 </html>
